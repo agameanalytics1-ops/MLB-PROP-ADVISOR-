@@ -1,7 +1,7 @@
 import os, json, urllib.request, datetime, ssl
 
 # --- CONFIG ---
-FILENAME = "MLB_PRO_ADVISORY.html"
+FILENAME = "index.html"
 PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), FILENAME)
 
 ctx = ssl.create_default_context()
