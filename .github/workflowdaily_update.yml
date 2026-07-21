@@ -1,0 +1,34 @@
+name: Daily MLB Pro Advisory Update
+
+on:
+  schedule:
+    # Runs at 12:00 PM UTC (8:00 AM Eastern) every day
+    - cron: '0 12 * * *'
+  workflow_dispatch: # Allows you to manually trigger it with a button click
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write 
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v3
+
+    - name: Setup Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Run MLB Advisory Script
+      # Make sure this matches the exact name of your uploaded Python file
+      run: python MLBPropAdvisory.py
+
+    - name: Commit and Push HTML
+      run: |
+        git config --global user.name 'github-actions[bot]'
+        git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+        git add MLB_PRO_ADVISORY.html
+        git commit -m "Automated daily MLB update @ 8:00 AM" || echo "No changes to commit"
+        git push
